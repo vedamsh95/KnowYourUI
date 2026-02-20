@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KnowYourUI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=VT323&family=Bungee&family=Courier+Prime:wght@400;700&family=Inter:wght@400;700;900&family=Jost:wght@800;900&family=Outfit:wght@300;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;600;800&family=Righteous&family=Space+Grotesk:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Space Grotesk"', 'sans-serif'],
+            inter: ['"Inter"', 'sans-serif'],
+            jost: ['"Jost"', 'sans-serif'],
+            mono: ['"Courier Prime"', 'monospace'],
+            serif: ['"Playfair Display"', 'serif'],
+            outfit: ['"Outfit"', 'sans-serif'],
+            poppins: ['"Poppins"', 'sans-serif'],
+            bungee: ['"Bungee"', 'cursive'],
+            righteous: ['"Righteous"', 'cursive'],
+            pixel: ['"VT323"', 'monospace'],
+          },
+          colors: {
+            neo: {
+              cream: '#FBFFD7',
+              pink: '#FD4D94',
+              cyan: '#44FFFF',
+              red: '#FD5959',
+              purple: '#AA3BFF',
+              dark: '#1D1D1D',
+            }
+          }
+        }
+      }
+    }
+    // Polyfill for MUI which sometimes expects process.env
+    window.process = { env: { NODE_ENV: 'production' } };
+  </script>
+  <style>
+    /* Custom Range Slider Styling for the Brutalist feel */
+    input[type=range] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 20px;
+      width: 20px;
+      border-radius: 0;
+      background: currentColor;
+      border: 2px solid #1D1D1D;
+      cursor: pointer;
+      margin-top: -8px;
+      box-shadow: 2px 2px 0px #1D1D1D;
+    }
+
+    input[type=range]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 4px;
+      cursor: pointer;
+      background: #1D1D1D;
+    }
+
+    /* Noise Class */
+    .bg-noise {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.4'/%3E%3C/svg%3E");
+    }
+
+    /* Grid Pattern */
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    }
+
+    /* Dots Pattern */
+    .bg-dots {
+      background-image: radial-gradient(rgba(0, 0, 0, 0.1) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Diagonal Lines */
+    .bg-diagonal {
+      background: repeating-linear-gradient(45deg,
+          rgba(0, 0, 0, 0.03),
+          rgba(0, 0, 0, 0.03) 10px,
+          transparent 10px,
+          transparent 20px);
+    }
+
+    /* Phase 1 Animations */
+    @keyframes marquee {
+      0% {
+        transform: translateX(0%);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .animate-marquee {
+      animation: marquee var(--marquee-speed, 20s) linear infinite;
+      width: max-content;
+    }
+
+    @keyframes marquee-vertical {
+      0% {
+        transform: translateY(0%);
+      }
+
+      100% {
+        transform: translateY(-50%);
+      }
+    }
+
+    .animate-marquee-vertical {
+      animation: marquee-vertical var(--marquee-speed, 20s) linear infinite;
+    }
+
+    /* Hover Jitter */
+    .animate-jitter:hover,
+    .hover-jitter:hover {
+      animation: jitter 0.3s linear infinite;
+      animation-duration: calc(0.3s / var(--anim-speed, 1));
+    }
+
+    @keyframes jitter {
+      0% {
+        transform: translate(0, 0) rotate(0deg);
+      }
+
+      25% {
+        transform: translate(2px, 2px) rotate(1deg);
+      }
+
+      50% {
+        transform: translate(-2px, -2px) rotate(-1deg);
+      }
+
+      75% {
+        transform: translate(2px, -2px) rotate(1deg);
+      }
+
+      100% {
+        transform: translate(0, 0) rotate(0deg);
+      }
+    }
+
+    /* Bounce */
+    .animate-bounce-custom {
+      animation: bounce-custom 1s infinite;
+      animation-duration: calc(1s / var(--anim-speed, 1));
+    }
+
+    @keyframes bounce-custom {
+
+      0%,
+      100% {
+        transform: translateY(-10%);
+        animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+      }
+
+      50% {
+        transform: translateY(0);
+        animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+      }
+    }
+
+    /* Pulse */
+    .animate-pulse-custom {
+      animation: pulse-custom 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      animation-duration: calc(2s / var(--anim-speed, 1));
+    }
+
+    @keyframes pulse-custom {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: .5;
+        transform: scale(0.95);
+      }
+    }
+
+    /* Glitch */
+    .animate-glitch {
+      position: relative;
+      animation: glitch-skew 1s infinite linear alternate-reverse;
+      animation-duration: calc(1s / var(--anim-speed, 1));
+    }
+
+    .animate-glitch::before,
+    .animate-glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .animate-glitch::before {
+      left: 2px;
+      text-shadow: -2px 0 #ff00c1;
+      clip: rect(44px, 450px, 56px, 0);
+      animation: glitch-anim 5s infinite linear alternate-reverse;
+      opacity: 0.7;
+    }
+
+    .animate-glitch::after {
+      left: -2px;
+      text-shadow: -2px 0 #00fff9;
+      clip: rect(44px, 450px, 56px, 0);
+      animation: glitch-anim2 5s infinite linear alternate-reverse;
+      opacity: 0.7;
+    }
+
+    @keyframes glitch-skew {
+      0% {
+        transform: skew(0deg);
+      }
+
+      10% {
+        transform: skew(2deg);
+      }
+
+      20% {
+        transform: skew(-2deg);
+      }
+
+      30% {
+        transform: skew(1deg);
+      }
+
+      40% {
+        transform: skew(-1deg);
+      }
+
+      50% {
+        transform: skew(0deg);
+      }
+
+      100% {
+        transform: skew(0deg);
+      }
+    }
+  </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "react-dom": "https://esm.sh/react-dom@^19.2.4",
+    "@mui/material/Button": "https://esm.sh/@mui/material@5.15.11/Button?external=react,react-dom,@emotion/react,@emotion/styled",
+    "@mui/material/Card": "https://esm.sh/@mui/material@5.15.11/Card?external=react,react-dom,@emotion/react,@emotion/styled",
+    "@mui/material/AppBar": "https://esm.sh/@mui/material@5.15.11/AppBar?external=react,react-dom,@emotion/react,@emotion/styled",
+    "@mui/material/Toolbar": "https://esm.sh/@mui/material@5.15.11/Toolbar?external=react,react-dom,@emotion/react,@emotion/styled",
+    "@mui/material/TextField": "https://esm.sh/@mui/material@5.15.11/TextField?external=react,react-dom,@emotion/react,@emotion/styled",
+    "@mui/material/Box": "https://esm.sh/@mui/material@5.15.11/Box?external=react,react-dom,@emotion/react,@emotion/styled",
+    "@mui/material/styles": "https://esm.sh/@mui/material@5.15.11/styles?external=react,react-dom,@emotion/react,@emotion/styled",
+    "@emotion/react": "https://esm.sh/@emotion/react@11.11.3?external=react,react-dom",
+    "@emotion/styled": "https://esm.sh/@emotion/styled@11.11.0?external=react,react-dom",
+    "@mui/material/": "https://esm.sh/@mui/material@^7.3.8/"
+  }
+}
+</script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+
+</html>

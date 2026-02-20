@@ -1,0 +1,207 @@
+This is a comprehensive breakdown for a "Component Showcase" page. To make this a true "single source of truth" for your users, you need to display not just the *look* of the component, but every possible state and configuration they might encounter.
+
+Here is the breakdown organized into your three phases.
+
+### Phase 1: Basic (Essentials)
+
+*Foundational elements used in almost every interface.*
+
+#### 1. Buttons
+
+* **Variants:** Primary (Brand color), Secondary (Gray/Neutral), Outline (Border only), Ghost (Text only, hover bg), Destructive (Red/Error), Link (Underlined text).
+* **Sizes:** Extra Small, Small, Medium (Default), Large, Extra Large.
+* **States:** Default, Hover, Active (Pressed), Focused (Keyboard nav), Disabled, Loading (Spinner replaces icon/text).
+* **Compositions:** Icon Left, Icon Right, Icon Only (Square/Circle), Full Width (Block).
+
+#### 2. Inputs (Text Fields)
+
+* **Types:** Text, Email, Password (with show/hide toggle), Number, Search, URL, Tel.
+* **Variants:** Standard (Bordered), Filled (Background color), Underlined (Material style).
+* **States:** Default, Hover, Focus (Highlight border), Filled (Valid), Error (Red border + message), Disabled, Read-only.
+* **Add-ons:** Leading Icon (e.g., Search icon), Trailing Icon (e.g., Clear button), Prefix Text (e.g., "https://"), Suffix Text (e.g., ".com"), Helper Text (Below input).
+
+#### 3. Typography
+
+* **Headings:** Display (Hero), H1 through H6.
+* **Body:** Lead (Introduction text), Body Regular, Body Small, Caption/Micro.
+* **Weights:** Light, Regular, Medium, Semibold, Bold.
+* **Styles:** Italic, Underline, Strikethrough, Monospace (Code), Link (Default/Hover/Visited).
+* **Lists:** Unordered (Bullets), Ordered (Numbers).
+
+#### 4. Selection Controls
+
+* **Checkboxes:** Default, Checked, **Indeterminate** (crucial for nested lists). States: Error, Disabled.
+* **Radio Buttons:** Unselected, Selected. Layouts: Stacked vs. Inline.
+* **Switches (Toggles):** Off, On. Sizes: Small, Default. Options: With Icon inside (Sun/Moon), With Label outside.
+
+#### 5. Badges (Tags/Chips)
+
+* **Semantic Colors:** Neutral, Brand, Success, Warning, Error, Info.
+* **Styles:** Solid (Filled), Outline, Soft/Tint (Light bg + Dark text).
+* **Shapes:** Pill (Rounded), Square/Standard.
+* **Add-ons:** With Dot Indicator, With "X" (Dismissible/Removable), With Icon.
+
+#### 6. Dividers
+
+* **Orientation:** Horizontal, Vertical.
+* **Styles:** Solid, Dashed, Dotted.
+* **Content:** Line only, Line with Text (Center/Left/Right), Line with Icon.
+
+#### 7. Avatars
+
+* **Content:** Image, Initials (Fallback), Icon (Fallback).
+* **Shapes:** Circle, Rounded Square, Soft Rounded.
+* **Sizes:** XS (16px) to XL (96px).
+* **Status Indicators:** Online (Green dot), Offline, Busy, Away.
+* **Avatar Groups:** Overlapping pile (showing +X count at the end).
+
+#### 8. Tooltips
+
+* **Positioning:** Top, Right, Bottom, Left (with arrow pointer).
+* **Triggers:** Hover, Focus, Click.
+* **Content:** Text only, Text + Icon, Rich HTML (bolding keywords).
+
+#### 9. Lists
+
+* **Variants:** Simple (Text only), Action List (Clickable rows), Key/Value pairs.
+* **Decorators:** With Icon, With Avatar, With Badge/Meta text on right.
+* **Separators:** Divided vs. Edge-to-Edge.
+
+---
+
+### Phase 2: Intermediate (Navigation & Feedback)
+
+*Components that help users move around and understand system status.*
+
+#### 10. Navbar
+
+* **Position:** Static, Fixed (Top), Sticky.
+* **Content:** Brand Logo, Navigation Links, Search Bar, User Profile/Actions.
+* **Responsive:** Desktop view vs. Mobile view (Hamburger menu trigger).
+
+#### 11. Sidebar (Navigation Drawer)
+
+* **Variants:** Full width, Mini (Icons only), Floating.
+* **Behaviors:** Fixed, Collapsible, Overlay (Mobile).
+* **Content:** Groups/Headers, Nested items (Accordion style), Active state highlighting.
+
+#### 12. Tabs
+
+* **Variants:** Underline (Line at bottom), Pills (Background fill), Cards (Enclosed), Segmented Control.
+* **Orientation:** Horizontal, Vertical.
+* **Features:** Scrollable (for many tabs), With Badges, Disabled Tab.
+
+#### 13. Breadcrumbs
+
+* **Separators:** Slash (/), Chevron (>), Arrow (→).
+* **States:** Default link, Hover, Active (Current page - unclickable).
+* **Handling:** Collapsed items (...) for long paths.
+
+#### 14. Dropdowns
+
+* **Triggers:** Button, Icon Button (Kebab/Meatball menu), Right-click (Context menu).
+* **Items:** Text Link, Icon + Text, Header/Label, Divider, Destructive Item.
+* **Features:** Sub-menus (Nested), Selectable items (Checkmarks).
+
+#### 15. Alerts (Callouts)
+
+* **Severities:** Info (Blue), Success (Green), Warning (Yellow/Orange), Error (Red).
+* **Styles:** Solid Fill, Soft Tint, Border Left Accent.
+* **Content:** Title only, Title + Description, With Icon.
+* **Actions:** Dismiss button (X), Action Link (e.g., "Undo").
+
+#### 16. Toasts (Notifications)
+
+* **Positions:** Top Right, Top Center, Bottom Right, Bottom Center.
+* **Types:** Success, Error, Info, Loading.
+* **Behavior:** Auto-dismiss (Progress bar timer), Persist until clicked.
+* **Stacking:** How they pile up (Newest on top vs. bottom).
+
+#### 17. Modals (Dialogs)
+
+* **Sizes:** Small, Medium, Large, Full Screen.
+* **Types:** Confirmation (Alert), Form/Input, Information.
+* **Structure:** Header (Title + Close), Body (Scrollable), Footer (Action buttons).
+* **Behavior:** Close on backdrop click vs. Force action.
+
+#### 18. Loaders
+
+* **Types:** Spinner (Circular), Dots (Bouncing), Progress Ring.
+* **Context:** Button loader, Page loader (Overlay), Skeleton Screens (Placeholder shapes).
+
+#### 19. Progress
+
+* **Types:** Linear (Bar), Circular (Ring).
+* **Modes:** Determinate (0% to 100%), Indeterminate (Moving animation).
+* **Labels:** Label outside, Label inside bar, Percentage text.
+
+#### 20. Search
+
+* **Variants:** Simple Input, Expandable (Icon to Input), Global Command Palette (Ctrl+K style).
+* **States:** Recent searches, Suggested results, No results found.
+
+#### 21. Empty States
+
+* **Use Cases:** No Data, No Search Results, Error/Offline, First Use (Onboarding).
+* **Structure:** Illustration/Icon + Title + Description + Primary Action (CTA).
+
+#### 22. Pagination
+
+* **Types:** Page Numbers (1 2 3 ... 10), Simple (Previous / Next), Load More Button.
+* **States:** Active page, Disabled (First/Last page).
+
+---
+
+### Phase 3: Pro (Data & Advanced)
+
+*High-density components for complex interactions.*
+
+#### 23. Data Tables
+
+* **Basics:** Stripes, Borders, Hoverable rows.
+* **Features:** Sortable Headers, Pagination footer, Search/Filter bar, Density Toggle (Compact/Comfortable).
+* **Selection:** Single row, Multi-row (Checkboxes), "Select All".
+* **Complexity:** Expandable Rows, Sticky Header, Sticky First Column.
+
+#### 24. Charts (Visualization)
+
+* **Types:** Line, Bar (Vertical/Horizontal), Pie/Donut, Area.
+* **Interactions:** Tooltip on hover, Legend toggles, Zoom/Pan.
+* **States:** Loading state, No data state.
+
+#### 25. Stats Cards
+
+* **Content:** Label, Main Value (Big Number).
+* **Context:** Trend Indicator (Arrow Up/Down + Percentage + Color), Mini Chart (Sparkline) background.
+
+#### 26. Advanced Select
+
+* **Types:** Single Select, Multi-Select (Chips).
+* **Features:** Searchable options, Grouped options (Categories), Clearable.
+* **Async:** "Loading..." state while fetching options.
+* **Custom Option:** "Create 'X'" if option doesn't exist.
+
+#### 27. Date Picker
+
+* **Modes:** Single Date, Date Range (Start/End), Date + Time.
+* **Shortcuts:** "Today", "Yesterday", "Last 7 Days".
+* **States:** Disabled dates (Weekends/Past), Min/Max restrictions.
+
+#### 28. Range Sliders
+
+* **Types:** Single Thumb (Value), Dual Thumb (Range Min-Max).
+* **Visuals:** Discrete (Steps/Ticks visible), Continuous.
+* **Add-ons:** Input fields attached for precise entry, Tooltip value dragging.
+
+#### 29. File Upload
+
+* **Variants:** Dropzone (Large area), Button Trigger, Avatar Upload.
+* **States:** Dragging over (Highlight), Uploading (Progress bar), Complete (Success), Error (File too big/Wrong type).
+* **List:** Preview of uploaded files with "Remove" button.
+
+#### 30. Tree View
+
+* **Structure:** Parent/Child nodes.
+* **Interactions:** Expand/Collapse (Caret), Selectable (Checkboxes), Draggable (Reorder).
+* **Visuals:** Guide lines (Connectors), Folder icons vs. File icons.
+
